@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTrack - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo">TaskTrack</h1>
+        
+        <div id="login-section">
+            <h2>Sign In</h2>
+            <input type="email" id="login-email" placeholder="Email">
+            <input type="password" id="login-password" placeholder="Password">
+            <button onclick="login()">Sign In</button>
+            <p>Don't have an account? <a href="#" onclick="toggleAuth()">Sign Up</a></p>
+        </div>
+
+        <div id="signup-section" style="display: none;">
+            <h2>Sign Up</h2>
+            <input type="email" id="signup-email" placeholder="Email">
+            <input type="password" id="signup-password" placeholder="Password">
+            <button onclick="signup()">Sign Up</button>
+            <p>Already have an account? <a href="#" onclick="toggleAuth()">Sign In</a></p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

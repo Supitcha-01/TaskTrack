@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTrack - Account & Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth(); loadAccountInfo();">
+    <nav>
+        <h2 class="logo">TaskTrack</h2>
+        <div>
+            <a href="dashboard.html" class="nav-link">Back to Dashboard</a>
+            <button onclick="logout()" class="btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container account-page">
+        <h2>Account Info</h2>
+        <div class="card">
+            <p><strong>Email: </strong> <span id="user-email-display"></span></p>
+            <p><strong>Status: </strong> Active</p>
+        </div>
+
+        <h2 style="margin-top: 30px;">Settings</h2>
+        <div class="card">
+            <label>
+                <input type="checkbox" id="email-notif" checked> Receive email notifications
+            </label>
+            <br><br>
+            <button onclick="alert('Settings saved successfully!')">Save Settings</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

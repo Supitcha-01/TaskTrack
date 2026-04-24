@@ -1,0 +1,123 @@
+/* ระบบตัวแปรสำหรับเปลี่ยนสี (Light / Dark Mode) */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --nav-bg: #2c3e50;
+    --card-bg: white;
+    --task-bg: #ecf0f1;
+    --input-bg: white;
+    --border-color: #ccc;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a2e;
+    --text-color: #e6e6e6;
+    --nav-bg: #0f3460;
+    --card-bg: #16213e;
+    --task-bg: #263238;
+    --input-bg: #1f2a40;
+    --border-color: #444;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-actions { display: flex; align-items: center; gap: 15px; }
+.logo { color: #3498db; margin: 0; }
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+.datetime-row { display: flex; gap: 10px; }
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+    font-size: 16px;
+}
+button:hover { background-color: #2980b9; }
+
+.btn-danger { background-color: #e74c3c; width: auto; font-size: 14px; padding: 8px 12px;}
+.btn-complete { background-color: #2ecc71; font-size: 14px; padding: 8px 12px;}
+.btn-edit { background-color: #f39c12; font-size: 14px; padding: 8px 12px;}
+.btn-icon { background: none; font-size: 20px; width: auto; padding: 0; }
+.btn-icon:hover { background: none; transform: scale(1.1); }
+.nav-link { color: white; text-decoration: none; }
+
+/* Progress Bar */
+.progress-container { width: 100%; background: #e0e0e0; border-radius: 20px; margin-bottom: 20px; overflow: hidden; height: 20px; }
+.progress-bar { height: 100%; background: #2ecc71; width: 0%; text-align: center; color: white; font-size: 12px; line-height: 20px; font-weight: bold; }
+
+/* Dashboard Styles */
+.task-input { display: flex; flex-direction: column; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 20px; }
+ul { list-style-type: none; padding: 0; }
+li {
+    background: var(--task-bg);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-left: 5px solid #3498db;
+}
+
+/* Category Tags */
+.tag { font-size: 12px; padding: 3px 8px; border-radius: 12px; color: white; display: inline-block; margin-bottom: 5px; font-weight: bold; }
+.tag-Work { background-color: #e67e22; }
+.tag-Study { background-color: #9b59b6; }
+.tag-Personal { background-color: #1abc9c; }
+
+/* Task Content */
+.task-content { flex-grow: 1; margin-right: 15px; }
+.task-content h4 { margin: 0 0 5px 0; font-size: 16px; }
+.task-desc-text { font-size: 13px; opacity: 0.8; margin-bottom: 8px; line-height: 1.4; }
+
+/* States */
+li.overdue { border-left-color: #e74c3c; }
+li.overdue .due-date { font-weight: bold; color: #e74c3c; }
+
+li.completed { opacity: 0.6; border-left-color: #2ecc71; }
+li.completed .task-content { text-decoration: line-through; }
+li.completed .due-date { color: inherit; font-weight: normal; }
+
+.action-btns { display: flex; flex-direction: column; gap: 5px; width: 80px; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTrack - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth(); renderTasks();">
+    <nav>
+        <h2 class="logo">TaskTrack</h2>
+        <div class="nav-actions">
+            <button onclick="toggleTheme()" class="btn-icon">🌙</button>
+            <a href="account.html" class="nav-link">Account & Settings</a>
+            <button onclick="logout()" class="btn-danger">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <h2>My Tasks</h2>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar">0%</div>
+        </div>
+        
+        <div class="task-input">
+            <input type="text" id="task-name" placeholder="Task name...">
+            <textarea id="task-desc" rows="2" placeholder="Task details..."></textarea>
+            
+            <div class="datetime-row">
+                <input type="date" id="task-date">
+                <input type="time" id="task-time">
+                <select id="task-category">
+                    <option value="Work">💼 Work</option>
+                    <option value="Study">📚 Study</option>
+                    <option value="Personal">🏠 Personal</option>
+                </select>
+            </div>
+            
+            <button id="save-btn" onclick="addOrUpdateTask()">Add Task</button>
+        </div>
+
+        <ul id="task-list">
+            </ul>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
